@@ -2,233 +2,190 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>My First Website</title>
-  <style>
-    body {
-      font-family: Arial, sans-serif;
-      background: #101827;
-      color: white;
-      text-align: center;
-      padding: 60px 20px;
-    }
-
-    .card {
-      max-width: 450px;
-      margin: auto;
-      padding: 30px;
-      background: #1f2b40;
-      border-radius: 18px;
-    }
-
-    button {
-      background: #16c784;
-      color: #101827;
-      padding: 12px 24px;
-      border: none;
-      border-radius: 8px;
-      cursor: pointer;
-      font-size: 16px;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nepzo | Online Shopping Nepal</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#f7f8fc;color:#172033}
+header{background:#101827;color:white;padding:18px 6%;display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.logo{font-size:28px;font-weight:900;color:#39d9a0}
+.logo span{color:white}
+nav{display:flex;gap:20px;flex-wrap:wrap}
+nav a{color:white;text-decoration:none;font-size:14px}
+.cart{background:#39d9a0;color:#101827;border:0;padding:11px 18px;border-radius:8px;font-weight:bold;cursor:pointer}
+.hero{background:linear-gradient(120deg,#101827,#293e63);color:white;padding:75px 8%;display:flex;align-items:center;justify-content:space-between;gap:30px;flex-wrap:wrap}
+.hero h1{font-size:clamp(35px,6vw,58px);margin:15px 0}
+.hero p{color:#c4cee0;line-height:1.7;max-width:450px}
+.hero button{margin-top:25px;padding:14px 24px;background:#39d9a0;border:0;border-radius:8px;font-weight:bold;cursor:pointer}
+.hero-tag{color:#39d9a0;font-size:13px;letter-spacing:3px}
+.hero-box{font-size:75px}
+.container{max-width:1150px;margin:auto;padding:45px 20px}
+.section-title{margin-bottom:25px;font-size:27px}
+.categories{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:35px}
+.category{padding:11px 18px;border:1px solid #ddd;background:white;border-radius:25px;cursor:pointer}
+.category.active,.category:hover{background:#101827;color:white}
+.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:22px}
+.product{background:white;border-radius:14px;overflow:hidden;box-shadow:0 4px 20px #00000009}
+.product img{width:100%;height:190px;object-fit:cover;background:#eee}
+.product-info{padding:17px}
+.product h3{margin-bottom:10px;font-size:17px}
+.price{font-size:19px;color:#087d55;font-weight:bold;margin:12px 0}
+.add{width:100%;background:#101827;color:white;border:0;padding:12px;border-radius:7px;cursor:pointer}
+.add:hover{background:#087d55}
+.search{width:100%;max-width:420px;padding:13px;border:1px solid #ddd;border-radius:8px;margin-bottom:25px;font-size:15px}
+.cart-panel{background:white;border:1px solid #ddd;padding:20px;border-radius:12px;margin-top:30px;display:none}
+.cart-row{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid #eee;gap:10px}
+.cart-row button{border:0;background:#fee;color:#b22;padding:5px 9px;border-radius:5px;cursor:pointer}
+.checkout{background:#087d55;color:white;padding:13px 20px;border:0;border-radius:7px;margin-top:15px;cursor:pointer}
+footer{background:#101827;color:#c4cee0;text-align:center;padding:30px;margin-top:40px}
+footer strong{color:#39d9a0}
+</style>
 </head>
 <body>
-  <div class="card">
-    <h1>Welcome to My Website!</h1>
-    <p>My first project is now in progress.</p>
-    <button onclick="showMessage()">Click Me</button>
-    <p id="message"></p>
+
+<header>
+  <div class="logo">NEPZO<span>.</span></div>
+  <nav>
+    <a href="#">Home</a>
+    <a href="#products">Products</a>
+    <a href="#categories">Categories</a>
+    <a href="#footer">Contact</a>
+  </nav>
+  <button class="cart" onclick="toggleCart()">
+    🛒 Cart (<span id="count">0</span>)
+  </button>
+</header>
+
+<section class="hero">
+  <div>
+    <div class="hero-tag">WELCOME TO NEPZO</div>
+    <h1>Shop smarter.<br>Live better.</h1>
+    <p>Discover amazing products at great prices. Your shopping destination in Nepal.</p>
+    <button onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">
+      Explore Products →
+    </button>
+  </div>
+  <div class="hero-box">🛍️</div>
+</section>
+
+<main class="container">
+  <h2 class="section-title" id="categories">Shop by Category</h2>
+
+  <div class="categories">
+    <button class="category active" onclick="filterProducts('All',this)">All</button>
+    <button class="category" onclick="filterProducts('Electronics',this)">Electronics</button>
+    <button class="category" onclick="filterProducts('Fashion',this)">Fashion</button>
+    <button class="category" onclick="filterProducts('Lifestyle',this)">Lifestyle</button>
   </div>
 
-  <script>
-    function showMessage() {
-      document.getElementById("message").textContent =
-        "Congratulations! Your button works!";
-    }
-  </script>
-</body>
-</html>
+  <h2 class="section-title" id="products">Featured Products</h2>
+  <input class="search" id="search" placeholder="Search products..." oninput="renderProducts()">
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>My First Website</title>
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+  <div class="products" id="productList"></div>
 
-    body {
-      min-height: 100vh;
-      font-family: Arial, sans-serif;
-      color: #f5f7ff;
-      background: radial-gradient(ellipse at top left, #243c65, transparent 55%), #0b1020;
-    }
+  <div class="cart-panel" id="cartPanel">
+    <h2>Your Shopping Cart</h2>
+    <div id="cartItems"></div>
+    <h3 id="total" style="margin-top:18px">Total: Rs. 0</h3>
+    <button class="checkout" onclick="checkout()">Continue to Checkout</button>
+  </div>
+</main>
 
-    nav {
-      width: 90%;
-      max-width: 1100px;
-      margin: auto;
-      padding: 28px 0;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
+<footer id="footer">
+  <strong>NEPZO.</strong>
+  <p style="margin-top:12px">Your online shopping destination in Nepal.</p>
+  <p style="margin-top:10px">© 2026 Nepzo. All rights reserved.</p>
+</footer>
 
-    .logo { font-size: 24px; font-weight: bold; }
-    .logo span, h1 span { color: #34e5a1; }
+<script>
+const products = [
+  {id:1,name:"Wireless Headphones",price:2499,category:"Electronics",emoji:"🎧"},
+  {id:2,name:"Smart Watch",price:3499,category:"Electronics",emoji:"⌚"},
+  {id:3,name:"Casual T-Shirt",price:899,category:"Fashion",emoji:"👕"},
+  {id:4,name:"Travel Backpack",price:1899,category:"Lifestyle",emoji:"🎒"},
+  {id:5,name:"Wireless Earbuds",price:1599,category:"Electronics",emoji:"🎵"},
+  {id:6,name:"Running Shoes",price:2999,category:"Fashion",emoji:"👟"},
+  {id:7,name:"Water Bottle",price:499,category:"Lifestyle",emoji:"🧴"},
+  {id:8,name:"Sunglasses",price:999,category:"Fashion",emoji:"🕶️"}
+];
 
-    nav a { color: #b4bfd8; text-decoration: none; }
+let cart = [];
+let currentCategory = "All";
 
-    main {
-      width: 90%;
-      max-width: 1100px;
-      min-height: 75vh;
-      margin: auto;
-      display: grid;
-      grid-template-columns: 1.2fr 0.8fr;
-      align-items: center;
-      gap: 45px;
-      padding: 40px 0 70px;
-    }
+function formatPrice(price){
+  return "Rs. " + price.toLocaleString("en-IN");
+}
 
-    .eyebrow {
-      color: #34e5a1;
-      text-transform: uppercase;
-      letter-spacing: 3px;
-      font-size: 13px;
-      margin-bottom: 20px;
-    }
+function renderProducts(){
+  const search = document.getElementById("search").value.toLowerCase();
+  const filtered = products.filter(p =>
+    (currentCategory === "All" || p.category === currentCategory) &&
+    p.name.toLowerCase().includes(search)
+  );
 
-    h1 {
-      font-size: clamp(40px, 6vw, 76px);
-      line-height: 1.1;
-      margin-bottom: 24px;
-    }
+  document.getElementById("productList").innerHTML =
+    filtered.map(p => `
+      <article class="product">
+        <div style="height:190px;display:grid;place-items:center;background:#eaf0f7;font-size:75px">${p.emoji}</div>
+        <div class="product-info">
+          <h3>${p.name}</h3>
+          <small>${p.category}</small>
+          <div class="price">${formatPrice(p.price)}</div>
+          <button class="add" onclick="addToCart(${p.id})">Add to Cart +</button>
+        </div>
+      </article>
+    `).join("") || "<p>No products found.</p>";
+}
 
-    .intro {
-      color: #b4bfd8;
-      line-height: 1.8;
-      margin-bottom: 28px;
-      max-width: 500px;
-    }
+function filterProducts(category,button){
+  currentCategory = category;
+  document.querySelectorAll(".category").forEach(b=>b.classList.remove("active"));
+  button.classList.add("active");
+  renderProducts();
+}
 
-    button {
-      padding: 15px 24px;
-      background: #34e5a1;
-      color: #07150f;
-      border: none;
-      border-radius: 10px;
-      font-size: 16px;
-      font-weight: bold;
-      cursor: pointer;
-      transition: transform 0.25s, box-shadow 0.25s;
-    }
+function addToCart(id){
+  const existing = cart.find(item=>item.id===id);
+  if(existing) existing.quantity++;
+  else cart.push({...products.find(p=>p.id===id),quantity:1});
+  updateCart();
+}
 
-    button:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 10px 30px #34e5a144;
-    }
+function updateCart(){
+  document.getElementById("count").textContent =
+    cart.reduce((sum,item)=>sum+item.quantity,0);
 
-    .card {
-      padding: 35px;
-      background: #1a253ec9;
-      border: 1px solid #ffffff20;
-      border-radius: 25px;
-      box-shadow: 0 25px 70px #0004;
-      animation: float 5s ease-in-out infinite;
-    }
+  document.getElementById("cartItems").innerHTML =
+    cart.map(item=>`
+      <div class="cart-row">
+        <span>${item.name} × ${item.quantity}</span>
+        <span>${formatPrice(item.price*item.quantity)}
+        <button onclick="removeItem(${item.id})">Remove</button></span>
+      </div>
+    `).join("") || "<p>Your cart is empty.</p>";
 
-    .status {
-      display: inline-block;
-      padding: 8px 12px;
-      margin-bottom: 24px;
-      border-radius: 30px;
-      background: #34e5a11a;
-      color: #34e5a1;
-      font-size: 13px;
-    }
+  const total=cart.reduce((sum,item)=>sum+item.price*item.quantity,0);
+  document.getElementById("total").textContent="Total: "+formatPrice(total);
+}
 
-    h2 { margin-bottom: 15px; }
-    .card p { color: #b4bfd8; line-height: 1.8; }
+function removeItem(id){
+  cart=cart.filter(item=>item.id!==id);
+  updateCart();
+}
 
-    .divider {
-      height: 1px;
-      background: #ffffff20;
-      margin: 24px 0;
-    }
+function toggleCart(){
+  const panel=document.getElementById("cartPanel");
+  panel.style.display=panel.style.display==="block"?"none":"block";
+  updateCart();
+}
 
-    footer {
-      text-align: center;
-      padding: 25px;
-      color: #b4bfd8;
-      font-size: 13px;
-    }
+function checkout(){
+  alert("Nepzo checkout will be connected to secure ordering and payment in the next development step.");
+}
 
-    .reveal { animation: appear 0.9s ease both; }
-    .delay { animation-delay: 0.2s; }
-
-    @keyframes appear {
-      from { opacity: 0; transform: translateY(20px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    @keyframes float {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-10px); }
-    }
-
-    @media (max-width: 760px) {
-      main { grid-template-columns: 1fr; gap: 35px; }
-      nav { padding: 22px 0; }
-      .card { padding: 26px; }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        animation: none !important;
-        transition: none !important;
-      }
-    }
-  </style>
-</head>
-<body>
-  <nav>
-    <div class="logo">MY<span>WEB.</span></div>
-    <a href="#about">About</a>
-  </nav>
-
-  <main>
-    <section class="reveal">
-      <p class="eyebrow">My first coding project</p>
-      <h1>Ideas become <span>reality.</span></h1>
-      <p class="intro">
-        Welcome to my website! I'm learning HTML, CSS and JavaScript
-        and building something better, one step at a time.
-      </p>
-      <button id="helloButton">Explore my project →</button>
-    </section>
-
-    <section class="card reveal delay" id="about">
-      <div class="status">● Learning in progress</div>
-      <h2>Welcome to my world.</h2>
-      <p>A fresh design with smooth animations and a layout for your phone and computer.</p>
-      <div class="divider"></div>
-      <p id="message">Your next great idea starts here.</p>
-    </section>
-  </main>
-
-  <footer>Built with HTML, CSS and JavaScript · My first website</footer>
-
-  <script>
-    const button = document.getElementById("helloButton");
-    const message = document.getElementById("message");
-
-    button.addEventListener("click", function () {
-      message.textContent = "Thanks for visiting! More exciting features are coming soon.";
-      button.textContent = "Thanks for exploring ✓";
-    });
-  </script>
+renderProducts();
+updateCart();
+</script>
 </body>
 </html>
