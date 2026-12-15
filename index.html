@@ -49,3 +49,186 @@
   </script>
 </body>
 </html>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My First Website</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      font-family: Arial, sans-serif;
+      color: #f5f7ff;
+      background: radial-gradient(ellipse at top left, #243c65, transparent 55%), #0b1020;
+    }
+
+    nav {
+      width: 90%;
+      max-width: 1100px;
+      margin: auto;
+      padding: 28px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo { font-size: 24px; font-weight: bold; }
+    .logo span, h1 span { color: #34e5a1; }
+
+    nav a { color: #b4bfd8; text-decoration: none; }
+
+    main {
+      width: 90%;
+      max-width: 1100px;
+      min-height: 75vh;
+      margin: auto;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      align-items: center;
+      gap: 45px;
+      padding: 40px 0 70px;
+    }
+
+    .eyebrow {
+      color: #34e5a1;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      font-size: 13px;
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      font-size: clamp(40px, 6vw, 76px);
+      line-height: 1.1;
+      margin-bottom: 24px;
+    }
+
+    .intro {
+      color: #b4bfd8;
+      line-height: 1.8;
+      margin-bottom: 28px;
+      max-width: 500px;
+    }
+
+    button {
+      padding: 15px 24px;
+      background: #34e5a1;
+      color: #07150f;
+      border: none;
+      border-radius: 10px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+
+    button:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 30px #34e5a144;
+    }
+
+    .card {
+      padding: 35px;
+      background: #1a253ec9;
+      border: 1px solid #ffffff20;
+      border-radius: 25px;
+      box-shadow: 0 25px 70px #0004;
+      animation: float 5s ease-in-out infinite;
+    }
+
+    .status {
+      display: inline-block;
+      padding: 8px 12px;
+      margin-bottom: 24px;
+      border-radius: 30px;
+      background: #34e5a11a;
+      color: #34e5a1;
+      font-size: 13px;
+    }
+
+    h2 { margin-bottom: 15px; }
+    .card p { color: #b4bfd8; line-height: 1.8; }
+
+    .divider {
+      height: 1px;
+      background: #ffffff20;
+      margin: 24px 0;
+    }
+
+    footer {
+      text-align: center;
+      padding: 25px;
+      color: #b4bfd8;
+      font-size: 13px;
+    }
+
+    .reveal { animation: appear 0.9s ease both; }
+    .delay { animation-delay: 0.2s; }
+
+    @keyframes appear {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    @media (max-width: 760px) {
+      main { grid-template-columns: 1fr; gap: 35px; }
+      nav { padding: 22px 0; }
+      .card { padding: 26px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="logo">MY<span>WEB.</span></div>
+    <a href="#about">About</a>
+  </nav>
+
+  <main>
+    <section class="reveal">
+      <p class="eyebrow">My first coding project</p>
+      <h1>Ideas become <span>reality.</span></h1>
+      <p class="intro">
+        Welcome to my website! I'm learning HTML, CSS and JavaScript
+        and building something better, one step at a time.
+      </p>
+      <button id="helloButton">Explore my project →</button>
+    </section>
+
+    <section class="card reveal delay" id="about">
+      <div class="status">● Learning in progress</div>
+      <h2>Welcome to my world.</h2>
+      <p>A fresh design with smooth animations and a layout for your phone and computer.</p>
+      <div class="divider"></div>
+      <p id="message">Your next great idea starts here.</p>
+    </section>
+  </main>
+
+  <footer>Built with HTML, CSS and JavaScript · My first website</footer>
+
+  <script>
+    const button = document.getElementById("helloButton");
+    const message = document.getElementById("message");
+
+    button.addEventListener("click", function () {
+      message.textContent = "Thanks for visiting! More exciting features are coming soon.";
+      button.textContent = "Thanks for exploring ✓";
+    });
+  </script>
+</body>
+</html>
