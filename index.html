@@ -1,236 +1,867 @@
 
-<script>
-  let products = [];
-  let cart = [];
-  let currentCategory = "All";
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101828">
+  <meta name="description" content="NEPZO - Shop electronics, fashion, groceries and fresh vegetables in Nepal.">
+  <title>NEPZO | Online Shopping Nepal</title>
 
-  function formatPrice(price) {
-    return "Rs. " + Number(price).toLocaleString("en-IN");
-  }
+  <style>
+    :root {
+      --orange: #F97316;
+      --navy: #101828;
+      --text: #182230;
+      --muted: #667085;
+      --border: #EAECF0;
+      --bg: #F8FAFC;
+      --white: #FFFFFF;
+      --green: #15803D;
+    }
 
-  function escapeHTML(value) {
-    return String(value ?? "").replace(/[&<>"']/g, char => ({
-      "&": "&amp;",
-      "<": "&lt;",
-      ">": "&gt;",
-      '"': "&quot;",
-      "'": "&#39;"
-    })[char]);
-  }
+    * { box-sizing: border-box; }
 
-  function productEmoji(category, name) {
-    const text = (category + " " + name).toLowerCase();
+    html { scroll-behavior: smooth; }
 
-    if (text.includes("headphone")) return "🎧";
-    if (text.includes("watch")) return "⌚";
-    if (text.includes("earbud")) return "🎵";
-    if (text.includes("shirt")) return "👕";
-    if (text.includes("bag")) return "🎒";
-    if (text.includes("lamp")) return "💡";
-    if (text.includes("sport")) return "⚽";
-    if (text.includes("fashion")) return "👕";
-    if (text.includes("electronic")) return "📱";
-    if (text.includes("beauty")) return "✨";
-    if (text.includes("home")) return "🏠";
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+    }
 
-    return "🛍️";
-  }
+    button, input { font: inherit; }
+    button { cursor: pointer; }
+    button:disabled { cursor: not-allowed; opacity: .55; }
 
-  function renderCategoryButtons(categories) {
-    const container = document.getElementById("categoryFilters");
+    .topbar {
+      padding: 9px 16px;
+      background: #0B1220;
+      color: white;
+      text-align: center;
+      font-size: 12px;
+    }
 
-    container.innerHTML = [
-      `<button class="category ${currentCategory === "All" ? "active" : ""}"
-        onclick="filterProducts('All', this)">All</button>`,
-      ...categories.map(category => {
-        const name = escapeHTML(category);
-        const selected = currentCategory === category ? "active" : "";
+    header {
+      background: var(--navy);
+      color: white;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      box-shadow: 0 3px 15px #10182818;
+    }
 
-        return `<button class="category ${selected}"
-          onclick="filterProducts(this.dataset.category, this)"
-          data-category="${name}">${name}</button>`;
-      })
-    ].join("");
-  }
+    .header-inner {
+      max-width: 1200px;
+      margin: auto;
+      padding: 17px 20px;
+      display: flex;
+      align-items: center;
+      gap: 22px;
+    }
 
-  async function loadProducts() {
-    const list = document.getElementById("productList");
-    list.innerHTML = "<p>Loading NEPZO products...</p>";
+    .logo {
+      color: white;
+      text-decoration: none;
+      font-size: 29px;
+      font-weight: 900;
+      letter-spacing: -1.5px;
+      white-space: nowrap;
+    }
 
-    try {
+    .logo span { color: var(--orange); }
+
+    .delivery {
+      color: #D0D5DD;
+      font-size: 12px;
+      line-height: 1.5;
+      white-space: nowrap;
+    }
+
+    .delivery strong {
+      display: block;
+      color: white;
+      font-size: 13px;
+    }
+
+    .search-wrap {
+      flex: 1;
+      display: flex;
+      min-width: 100px;
+      background: white;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .search-wrap input {
+      min-width: 0;
+      width: 100%;
+      padding: 13px 15px;
+      border: 0;
+      outline: none;
+      color: var(--text);
+    }
+
+    .search-icon {
+      padding: 12px 15px;
+      color: var(--navy);
+      font-size: 20px;
+    }
+
+    .cart-button {
+      border: 0;
+      border-radius: 9px;
+      padding: 12px 15px;
+      background: var(--orange);
+      color: white;
+      font-weight: bold;
+      white-space: nowrap;
+    }
+
+    .hero {
+      max-width: 1200px;
+      margin: 25px auto 30px;
+      padding: 0 20px;
+    }
+
+    .hero-inner {
+      min-height: 300px;
+      padding: 45px;
+      border-radius: 22px;
+      overflow: hidden;
+      background: linear-gradient(120deg, #17243A, #263B5A);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 25px;
+    }
+
+    .hero-copy { max-width: 620px; }
+
+    .eyebrow {
+      color: #FDBA74;
+      font-size: 12px;
+      font-weight: bold;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .hero h1 {
+      margin: 15px 0;
+      font-size: clamp(34px, 5vw, 55px);
+      line-height: 1.08;
+      letter-spacing: -1.8px;
+    }
+
+    .hero p {
+      max-width: 470px;
+      color: #D0D5DD;
+      line-height: 1.7;
+    }
+
+    .primary-button {
+      display: inline-block;
+      margin-top: 12px;
+      padding: 13px 20px;
+      border: 0;
+      border-radius: 9px;
+      background: var(--orange);
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .hero-art {
+      font-size: clamp(90px, 13vw, 155px);
+      filter: drop-shadow(0 14px 15px #0004);
+    }
+
+    main {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px 50px;
+    }
+
+    .section-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .section-heading h2 {
+      margin: 0;
+      font-size: 25px;
+      letter-spacing: -.5px;
+    }
+
+    .section-heading p {
+      margin: 7px 0 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .categories {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      padding: 3px 0 17px;
+      margin-bottom: 20px;
+    }
+
+    .category {
+      flex: 0 0 auto;
+      padding: 10px 17px;
+      background: white;
+      border: 1px solid var(--border);
+      color: #344054;
+      border-radius: 30px;
+      font-weight: 600;
+      transition: .2s;
+    }
+
+    .category:hover,
+    .category.active {
+      color: white;
+      background: var(--orange);
+      border-color: var(--orange);
+    }
+
+    .status {
+      margin: 12px 0 18px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .products {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .product {
+      min-width: 0;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: white;
+      transition: transform .2s, box-shadow .2s;
+    }
+
+    .product:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 25px #10182810;
+    }
+
+    .product-art {
+      height: 175px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(140deg, #F2F4F7, #E9EEF5);
+      font-size: 72px;
+    }
+
+    .product-info { padding: 15px; }
+
+    .product-category {
+      display: block;
+      margin-bottom: 8px;
+      color: var(--muted);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: .6px;
+    }
+
+    .product h3 {
+      min-height: 38px;
+      margin: 0 0 12px;
+      font-size: 15px;
+      line-height: 1.4;
+      overflow-wrap: anywhere;
+    }
+
+    .price {
+      margin-bottom: 13px;
+      color: var(--text);
+      font-size: 20px;
+      font-weight: 800;
+    }
+
+    .stock {
+      margin: -5px 0 12px;
+      color: var(--green);
+      font-size: 12px;
+    }
+
+    .add {
+      width: 100%;
+      padding: 11px 8px;
+      background: white;
+      color: var(--orange);
+      border: 1px solid var(--orange);
+      border-radius: 8px;
+      font-weight: bold;
+    }
+
+    .add:hover:not(:disabled) {
+      color: white;
+      background: var(--orange);
+    }
+
+    .empty {
+      grid-column: 1 / -1;
+      padding: 45px 20px;
+      text-align: center;
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .cart-panel {
+      display: none;
+      position: fixed;
+      top: 95px;
+      right: 18px;
+      z-index: 50;
+      width: min(390px, calc(100vw - 24px));
+      max-height: calc(100vh - 115px);
+      overflow-y: auto;
+      padding: 20px;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      background: white;
+      box-shadow: 0 20px 60px #10182835;
+    }
+
+    .cart-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .cart-heading h2 { margin: 0; }
+
+    .close-cart {
+      border: 0;
+      background: #F2F4F7;
+      border-radius: 8px;
+      padding: 7px 11px;
+    }
+
+    .cart-items { margin: 18px 0; }
+
+    .cart-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: start;
+      gap: 10px;
+      padding: 13px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 13px;
+    }
+
+    .cart-row button {
+      display: block;
+      margin-top: 7px;
+      padding: 4px 0;
+      color: #B42318;
+      background: none;
+      border: 0;
+    }
+
+    .cart-total {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      margin: 15px 0;
+      font-size: 18px;
+      font-weight: bold;
+    }
+
+    .checkout {
+      width: 100%;
+      padding: 13px;
+      color: white;
+      background: var(--orange);
+      border: 0;
+      border-radius: 9px;
+      font-weight: bold;
+    }
+
+    .cart-note {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.6;
+    }
+
+    footer {
+      padding: 35px 20px;
+      background: var(--navy);
+      color: white;
+      text-align: center;
+    }
+
+    footer .logo { display: inline-block; }
+
+    footer p {
+      color: #D0D5DD;
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    @media (max-width: 900px) {
+      .header-inner { flex-wrap: wrap; gap: 13px; }
+      .search-wrap { order: 4; flex-basis: 100%; }
+      .delivery { margin-left: auto; }
+      .products { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .hero-inner { padding: 32px; }
+    }
+
+    @media (max-width: 600px) {
+      .topbar { font-size: 11px; }
+      .header-inner { padding: 13px 15px; }
+      .logo { font-size: 25px; }
+      .delivery { font-size: 11px; }
+      .delivery strong { font-size: 12px; }
+      .cart-button { padding: 10px; font-size: 12px; }
+      .hero { margin: 17px auto 25px; padding: 0 12px; }
+      .hero-inner { min-height: 260px; padding: 25px 21px; }
+      .hero h1 { font-size: 36px; }
+      .hero-art { font-size: 65px; }
+      .hero p { font-size: 13px; }
+      main { padding: 0 12px 35px; }
+      .section-heading h2 { font-size: 21px; }
+      .products { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 11px; }
+      .product-art { height: 135px; font-size: 57px; }
+      .product-info { padding: 11px; }
+      .product h3 { font-size: 13px; }
+      .price { font-size: 18px; }
+      .add { font-size: 12px; }
+      .cart-panel { top: 85px; right: 12px; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="topbar">
+    Shop online with NEPZO · Nepal's shopping destination
+  </div>
+
+  <header>
+    <div class="header-inner">
+      <a class="logo" href="#" aria-label="NEPZO home">NEP<span>Z</span>O</a>
+
+      <div class="delivery">
+        Delivering to
+        <strong>🇳🇵 Nepal</strong>
+      </div>
+
+      <div class="search-wrap">
+        <input
+          id="search"
+          type="search"
+          placeholder="Search products, groceries, vegetables..."
+          aria-label="Search products"
+        >
+        <span class="search-icon" aria-hidden="true">⌕</span>
+      </div>
+
+      <button class="cart-button" id="cartToggle">
+        🛒 Cart (<span id="count">0</span>)
+      </button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="hero-copy">
+        <div class="eyebrow">Welcome to NEPZO</div>
+        <h1>Everything you need, all in one place.</h1>
+        <p>
+          Discover everyday essentials, fresh groceries, vegetables,
+          electronics and more—all in one shopping destination.
+        </p>
+        <a class="primary-button" href="#products">Start Shopping →</a>
+      </div>
+      <div class="hero-art" aria-hidden="true">🛍️</div>
+    </div>
+  </section>
+
+  <main>
+    <section aria-labelledby="categoryTitle">
+      <div class="section-heading">
+        <div>
+          <h2 id="categoryTitle">Shop by Category</h2>
+          <p>Find what you need, faster.</p>
+        </div>
+      </div>
+
+      <div class="categories" id="categoryFilters">
+        <button class="category active" data-category="All">All</button>
+      </div>
+    </section>
+
+    <section id="products" aria-labelledby="productTitle">
+      <div class="section-heading">
+        <div>
+          <h2 id="productTitle">Discover Products</h2>
+          <p>Explore products available on NEPZO.</p>
+        </div>
+      </div>
+
+      <div class="status" id="connectionStatus" role="status">
+        Connecting to NEPZO...
+      </div>
+
+      <div class="products" id="productList" aria-live="polite">
+        <div class="empty">Loading NEPZO products...</div>
+      </div>
+    </section>
+  </main>
+
+  <aside class="cart-panel" id="cartPanel" aria-label="Shopping cart">
+    <div class="cart-heading">
+      <h2>Your Cart</h2>
+      <button class="close-cart" id="closeCart" aria-label="Close cart">✕</button>
+    </div>
+
+    <div class="cart-items" id="cartItems">
+      <p>Your cart is empty.</p>
+    </div>
+
+    <div class="cart-total">
+      <span>Total</span>
+      <span id="total">Rs. 0</span>
+    </div>
+
+    <button class="checkout" id="checkoutButton">Continue to Checkout</button>
+    <p class="cart-note">
+      Demo cart only. Checkout, order creation and payments are not
+      connected yet. No order or payment will be made.
+    </p>
+  </aside>
+
+  <footer>
+    <a class="logo" href="#">NEP<span>Z</span>O</a>
+    <p>Shopping made simpler. Built for Nepal.</p>
+    <p>© <span id="year"></span> NEPZO. All rights reserved.</p>
+    <p id="footerStatus">Product catalogue demo</p>
+  </footer>
+
+  <script>
+    "use strict";
+
+    let products = [];
+    let cart = [];
+    let currentCategory = "All";
+
+    const $ = id => document.getElementById(id);
+
+    function formatPrice(price) {
+      return "Rs. " + Number(price || 0).toLocaleString("en-IN");
+    }
+
+    function escapeHTML(value) {
+      return String(value ?? "").replace(/[&<>"']/g, character => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+      })[character]);
+    }
+
+    function productEmoji(category, name) {
+      const value = (category + " " + name).toLowerCase();
+
+      if (/tomato|potato|onion|spinach|vegetable|grocer/.test(value)) return "🥬";
+      if (/rice|sugar|oil|milk|food|basmati/.test(value)) return "🛒";
+      if (/headphone|earbud/.test(value)) return "🎧";
+      if (/watch/.test(value)) return "⌚";
+      if (/shirt|fashion|clothing|dress/.test(value)) return "👕";
+      if (/lamp|home|furniture/.test(value)) return "💡";
+      if (/bag|backpack/.test(value)) return "🎒";
+      if (/sport/.test(value)) return "⚽";
+      if (/beauty|skin|cosmetic/.test(value)) return "✨";
+      if (/electronic|phone|computer/.test(value)) return "📱";
+
+      return "🛍️";
+    }
+
+    function renderCategoryButtons() {
+      const categories = [...new Set(products.map(p => p.category))]
+        .filter(category => category && category !== "Other")
+        .sort((a, b) => a.localeCompare(b));
+
+      $("categoryFilters").innerHTML = [
+        `<button class="category ${currentCategory === "All" ? "active" : ""}"
+          data-category="All">All</button>`,
+        ...categories.map(category => `
+          <button class="category ${currentCategory === category ? "active" : ""}"
+            data-category="${escapeHTML(category)}">${escapeHTML(category)}</button>
+        `)
+      ].join("");
+    }
+
+    function renderProducts() {
+      const search = $("search").value.trim().toLowerCase();
+
+      const filtered = products.filter(product => {
+        const matchesCategory =
+          currentCategory === "All" || product.category === currentCategory;
+
+        const searchText =
+          `${product.name} ${product.category} ${product.description}`.toLowerCase();
+
+        return matchesCategory && searchText.includes(search);
+      });
+
+      if (!filtered.length) {
+        $("productList").innerHTML = `
+          <div class="empty">
+            <div style="font-size:42px">🔎</div>
+            <strong>No products found.</strong>
+            <p>Try another search or choose a different category.</p>
+          </div>`;
+        return;
+      }
+
+      $("productList").innerHTML = filtered.map(product => {
+        const outOfStock = product.stock <= 0;
+
+        return `
+          <article class="product">
+            <div class="product-art" aria-hidden="true">
+              ${product.emoji}
+            </div>
+            <div class="product-info">
+              <span class="product-category">${escapeHTML(product.category)}</span>
+              <h3>${escapeHTML(product.name)}</h3>
+              <div class="price">${formatPrice(product.price)}</div>
+              <div class="stock">
+                ${outOfStock ? "Currently unavailable" : "✓ In stock"}
+              </div>
+              <button class="add" data-add-id="${product.id}"
+                ${outOfStock ? "disabled" : ""}>
+                ${outOfStock ? "Out of Stock" : "Add to Cart +"}
+              </button>
+            </div>
+          </article>`;
+      }).join("");
+    }
+
+    async function loadProducts() {
       const client = window.nepzoSupabase;
 
       if (!client) {
-        throw new Error("NEPZO database connection is not ready.");
-      }
-
-      const [productResult, categoryResult] = await Promise.all([
-        client
-          .from("products")
-          .select('id, "Name", slug, description, price_npr, stock_quantity, status, category_id')
-          .eq("status", "active")
-          .order("id", { ascending: true }),
-        client
-          .from("categories")
-          .select("id, name")
-          .eq("is_active", true)
-      ]);
-
-      if (productResult.error) throw productResult.error;
-      if (categoryResult.error) throw categoryResult.error;
-
-      const categoryNames = new Map(
-        categoryResult.data.map(category => [
-          String(category.id),
-          category.name
-        ])
-      );
-
-      products = productResult.data.map(product => ({
-        id: product.id,
-        name: product.Name || "NEPZO Product",
-        slug: product.slug,
-        description: product.description || "",
-        price: Number(product.price_npr),
-        stock: Number(product.stock_quantity || 0),
-        category: categoryNames.get(String(product.category_id)) || "Other",
-        emoji: productEmoji(
-          categoryNames.get(String(product.category_id)) || "",
-          product.Name || ""
-        )
-      }));
-
-      const categories = [...new Set(products.map(p => p.category))];
-      if (currentCategory !== "All" && !categories.includes(currentCategory)) {
-        currentCategory = "All";
-      }
-
-      renderCategoryButtons(categories);
-      renderProducts();
-
-      document.getElementById("connectionStatus").textContent =
-        `NEPZO connected · ${products.length} active products loaded.`;
-    } catch (error) {
-      console.error("NEPZO product loading failed:", error);
-      list.innerHTML =
-        "<p>Products could not be loaded. Please refresh and try again.</p>";
-
-      document.getElementById("connectionStatus").textContent =
-        "NEPZO connected, but products could not be loaded.";
-    }
-  }
-
-  function renderProducts() {
-    const search = document.getElementById("search").value.trim().toLowerCase();
-
-    const filtered = products.filter(product =>
-      (currentCategory === "All" || product.category === currentCategory) &&
-      (product.name + " " + product.category + " " + product.description)
-        .toLowerCase()
-        .includes(search)
-    );
-
-    document.getElementById("productList").innerHTML =
-      filtered.map(product => `
-        <article class="product">
-          <div style="height:190px;display:grid;place-items:center;background:#eaf0f7;font-size:75px">
-            ${product.emoji}
-          </div>
-          <div class="product-info">
-            <h3>${escapeHTML(product.name)}</h3>
-            <small>${escapeHTML(product.category)}</small>
-            <div class="price">${formatPrice(product.price)}</div>
-            <button class="add"
-              onclick="addToCart(${JSON.stringify(product.id)})"
-              ${product.stock <= 0 ? "disabled" : ""}>
-              ${product.stock <= 0 ? "Out of Stock" : "Add to Cart +"}
-            </button>
-          </div>
-        </article>
-      `).join("") || "<p>No products found.</p>";
-  }
-
-  function filterProducts(category, button) {
-    currentCategory = category;
-
-    document.querySelectorAll(".category").forEach(item =>
-      item.classList.remove("active")
-    );
-
-    button.classList.add("active");
-    renderProducts();
-  }
-
-  function addToCart(id) {
-    const product = products.find(item => String(item.id) === String(id));
-    if (!product) return;
-
-    const existing = cart.find(item => String(item.id) === String(id));
-
-    if (existing) {
-      if (existing.quantity >= product.stock) {
-        alert("Sorry, only " + product.stock + " items are available.");
+        $("connectionStatus").textContent =
+          "Database connection is not ready. Refresh the page and try again.";
+        $("footerStatus").textContent = "Connection not ready";
         return;
       }
-      existing.quantity++;
-    } else {
-      cart.push({ ...product, quantity: 1 });
+
+      $("connectionStatus").textContent = "Loading products from Supabase...";
+
+      try {
+        const [productResult, categoryResult] = await Promise.all([
+          client
+            .from("products")
+            .select('id, "Name", slug, description, price_npr, stock_quantity, status, category_id')
+            .eq("status", "active")
+            .order("id", { ascending: true }),
+
+          client
+            .from("categories")
+            .select("id, name")
+            .eq("is_active", true)
+        ]);
+
+        if (productResult.error) throw productResult.error;
+        if (categoryResult.error) throw categoryResult.error;
+
+        const categoryNames = new Map(
+          categoryResult.data.map(category => [
+            String(category.id),
+            category.name
+          ])
+        );
+
+        products = productResult.data.map(product => {
+          const category =
+            categoryNames.get(String(product.category_id)) || "Other";
+          const name = product.Name || "NEPZO Product";
+
+          return {
+            id: product.id,
+            name,
+            slug: product.slug || "",
+            description: product.description || "",
+            price: Number(product.price_npr) || 0,
+            stock: Math.max(0, Number(product.stock_quantity) || 0),
+            category,
+            emoji: productEmoji(category, name)
+          };
+        });
+
+        if (
+          currentCategory !== "All" &&
+          !products.some(product => product.category === currentCategory)
+        ) {
+          currentCategory = "All";
+        }
+
+        renderCategoryButtons();
+        renderProducts();
+
+        $("connectionStatus").textContent =
+          `${products.length} active products loaded from NEPZO.`;
+        $("footerStatus").textContent = "Supabase catalogue connected";
+      } catch (error) {
+        console.error("NEPZO product loading error:", error);
+
+        $("connectionStatus").textContent =
+          "Could not load products. Check the database connection and permissions.";
+        $("productList").innerHTML = `
+          <div class="empty">
+            <strong>Products couldn't be loaded.</strong>
+            <p>Refresh the page. If the issue continues, check the browser console.</p>
+          </div>`;
+        $("footerStatus").textContent = "Catalogue connection needs attention";
+      }
     }
 
-    updateCart();
-  }
+    function updateCart() {
+      $("count").textContent = cart.reduce(
+        (sum, item) => sum + item.quantity, 0
+      );
 
-  function updateCart() {
-    document.getElementById("count").textContent =
-      cart.reduce((sum, item) => sum + item.quantity, 0);
+      if (!cart.length) {
+        $("cartItems").innerHTML = "<p>Your cart is empty.</p>";
+      } else {
+        $("cartItems").innerHTML = cart.map(item => `
+          <div class="cart-row">
+            <div>
+              <strong>${escapeHTML(item.name)}</strong>
+              <div>Qty: ${item.quantity}</div>
+            </div>
+            <div>
+              <strong>${formatPrice(item.price * item.quantity)}</strong>
+              <button data-remove-id="${item.id}">Remove</button>
+            </div>
+          </div>
+        `).join("");
+      }
 
-    document.getElementById("cartItems").innerHTML =
-      cart.map(item => `
-        <div class="cart-row">
-          <span>${escapeHTML(item.name)} × ${item.quantity}</span>
-          <span>
-            ${formatPrice(item.price * item.quantity)}
-            <button onclick="removeItem(${JSON.stringify(item.id)})">Remove</button>
-          </span>
-        </div>
-      `).join("") || "<p>Your cart is empty.</p>";
+      const total = cart.reduce(
+        (sum, item) => sum + item.price * item.quantity, 0
+      );
 
-    const total = cart.reduce(
-      (sum, item) => sum + item.price * item.quantity, 0
-    );
+      $("total").textContent = formatPrice(total);
+    }
 
-    document.getElementById("total").textContent =
-      "Total: " + formatPrice(total);
-  }
+    function addToCart(id) {
+      const product = products.find(item => String(item.id) === String(id));
+      if (!product) return;
 
-  function removeItem(id) {
-    cart = cart.filter(item => String(item.id) !== String(id));
-    updateCart();
-  }
+      const existing = cart.find(item => String(item.id) === String(id));
+      const quantity = existing ? existing.quantity : 0;
 
-  function toggleCart() {
-    const panel = document.getElementById("cartPanel");
-    panel.style.display =
-      panel.style.display === "block" ? "none" : "block";
-    updateCart();
-  }
+      if (quantity >= product.stock) {
+        alert("Sorry, the available stock limit has been reached.");
+        return;
+      }
 
-  function checkout() {
-    alert(
-      "NEPZO checkout is not connected yet. No order or payment has been created."
-    );
-  }
+      if (existing) {
+        existing.quantity += 1;
+      } else {
+        cart.push({ ...product, quantity: 1 });
+      }
 
-  window.renderProducts = renderProducts;
-  window.filterProducts = filterProducts;
-  window.addToCart = addToCart;
-  window.removeItem = removeItem;
-  window.updateCart = updateCart;
-  window.toggleCart = toggleCart;
-  window.checkout = checkout;
+      updateCart();
+      $("cartPanel").style.display = "block";
+    }
 
-  document.getElementById("productList").innerHTML =
-    "<p>Connecting to NEPZO products...</p>";
+    function removeItem(id) {
+      cart = cart.filter(item => String(item.id) !== String(id));
+      updateCart();
+    }
 
-  window.addEventListener("nepzo-supabase-ready", loadProducts);
-</script>
+    $("search").addEventListener("input", renderProducts);
+
+    $("categoryFilters").addEventListener("click", event => {
+      const button = event.target.closest("[data-category]");
+      if (!button) return;
+
+      currentCategory = button.dataset.category;
+      renderCategoryButtons();
+      renderProducts();
+    });
+
+    $("productList").addEventListener("click", event => {
+      const button = event.target.closest("[data-add-id]");
+      if (button) addToCart(button.dataset.addId);
+    });
+
+    $("cartItems").addEventListener("click", event => {
+      const button = event.target.closest("[data-remove-id]");
+      if (button) removeItem(button.dataset.removeId);
+    });
+
+    $("cartToggle").addEventListener("click", () => {
+      const panel = $("cartPanel");
+      panel.style.display =
+        panel.style.display === "block" ? "none" : "block";
+      updateCart();
+    });
+
+    $("closeCart").addEventListener("click", () => {
+      $("cartPanel").style.display = "none";
+    });
+
+    $("checkoutButton").addEventListener("click", () => {
+      alert(
+        "NEPZO checkout is not connected yet. No order or payment has been created."
+      );
+    });
+
+    $("year").textContent = new Date().getFullYear();
+
+    // The Supabase module below calls this function after connecting.
+    window.nepzoLoadProducts = loadProducts;
+  </script>
+
+  <script type="module">
+    import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+
+    const NEPZO_SUPABASE_URL =
+      "https://cxstasphtdbxsuccmtzi.supabase.co";
+
+    const NEPZO_SUPABASE_PUBLISHABLE_KEY =
+      "sb_publishable_vMDpnglveAxIvlRSTuePjg_mFj87Eg0";
+
+    try {
+      const client = createClient(
+        NEPZO_SUPABASE_URL,
+        NEPZO_SUPABASE_PUBLISHABLE_KEY
+      );
+
+      window.nepzoSupabase = client;
+
+      if (typeof window.nepzoLoadProducts === "function") {
+        window.nepzoLoadProducts();
+      }
+    } catch (error) {
+      console.error("NEPZO Supabase initialization error:", error);
+
+      document.getElementById("connectionStatus").textContent =
+        "Could not initialize the database connection.";
+    }
+  </script>
+</body>
+</html>
