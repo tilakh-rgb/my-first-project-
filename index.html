@@ -2,56 +2,254 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Nepzo | Online Shopping Nepal</title>
-<style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Arial,sans-serif;background:#f7f8fc;color:#172033}
-header{background:#101827;color:white;padding:18px 6%;display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}
-.logo{font-size:28px;font-weight:900;color:#39d9a0}
-.logo span{color:white}
-nav{display:flex;gap:20px;flex-wrap:wrap}
-nav a{color:white;text-decoration:none;font-size:14px}
-.cart{background:#39d9a0;color:#101827;border:0;padding:11px 18px;border-radius:8px;font-weight:bold;cursor:pointer}
-.hero{background:linear-gradient(120deg,#101827,#293e63);color:white;padding:75px 8%;display:flex;align-items:center;justify-content:space-between;gap:30px;flex-wrap:wrap}
-.hero h1{font-size:clamp(35px,6vw,58px);margin:15px 0}
-.hero p{color:#c4cee0;line-height:1.7;max-width:450px}
-.hero button{margin-top:25px;padding:14px 24px;background:#39d9a0;border:0;border-radius:8px;font-weight:bold;cursor:pointer}
-.hero-tag{color:#39d9a0;font-size:13px;letter-spacing:3px}
-.hero-box{font-size:75px}
-.container{max-width:1150px;margin:auto;padding:45px 20px}
-.section-title{margin-bottom:25px;font-size:27px}
-.categories{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:35px}
-.category{padding:11px 18px;border:1px solid #ddd;background:white;border-radius:25px;cursor:pointer}
-.category.active,.category:hover{background:#101827;color:white}
-.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:22px}
-.product{background:white;border-radius:14px;overflow:hidden;box-shadow:0 4px 20px #00000009}
-.product img{width:100%;height:190px;object-fit:cover;background:#eee}
-.product-info{padding:17px}
-.product h3{margin-bottom:10px;font-size:17px}
-.price{font-size:19px;color:#087d55;font-weight:bold;margin:12px 0}
-.add{width:100%;background:#101827;color:white;border:0;padding:12px;border-radius:7px;cursor:pointer}
-.add:hover{background:#087d55}
-.search{width:100%;max-width:420px;padding:13px;border:1px solid #ddd;border-radius:8px;margin-bottom:25px;font-size:15px}
-.cart-panel{background:white;border:1px solid #ddd;padding:20px;border-radius:12px;margin-top:30px;display:none}
-.cart-row{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid #eee;gap:10px}
-.cart-row button{border:0;background:#fee;color:#b22;padding:5px 9px;border-radius:5px;cursor:pointer}
-.checkout{background:#087d55;color:white;padding:13px 20px;border:0;border-radius:7px;margin-top:15px;cursor:pointer}
-footer{background:#101827;color:#c4cee0;text-align:center;padding:30px;margin-top:40px}
-footer strong{color:#39d9a0}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NEPZO | Online Shopping Nepal</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #f7f8fc;
+      color: #172033;
+    }
+
+    header {
+      background: #101827;
+      color: white;
+      padding: 18px 6%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      font-size: 28px;
+      font-weight: 900;
+      color: #F97316;
+    }
+
+    .logo span { color: white; }
+
+    nav {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-size: 14px;
+    }
+
+    .cart {
+      background: #F97316;
+      color: white;
+      border: 0;
+      padding: 11px 18px;
+      border-radius: 8px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .hero {
+      background: linear-gradient(120deg, #101827, #293e63);
+      color: white;
+      padding: 75px 8%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 30px;
+      flex-wrap: wrap;
+    }
+
+    .hero h1 {
+      font-size: clamp(35px, 6vw, 58px);
+      margin: 15px 0;
+    }
+
+    .hero p {
+      color: #c4cee0;
+      line-height: 1.7;
+      max-width: 450px;
+    }
+
+    .hero button {
+      margin-top: 25px;
+      padding: 14px 24px;
+      background: #F97316;
+      color: white;
+      border: 0;
+      border-radius: 8px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .hero-tag {
+      color: #F97316;
+      font-size: 13px;
+      letter-spacing: 3px;
+    }
+
+    .hero-box { font-size: 75px; }
+
+    .container {
+      max-width: 1150px;
+      margin: auto;
+      padding: 45px 20px;
+    }
+
+    .section-title {
+      margin-bottom: 25px;
+      font-size: 27px;
+    }
+
+    .categories {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 35px;
+    }
+
+    .category {
+      padding: 11px 18px;
+      border: 1px solid #ddd;
+      background: white;
+      border-radius: 25px;
+      cursor: pointer;
+    }
+
+    .category.active,
+    .category:hover {
+      background: #101827;
+      color: white;
+    }
+
+    .products {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 22px;
+    }
+
+    .product {
+      background: white;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 4px 20px #00000009;
+    }
+
+    .product-info { padding: 17px; }
+
+    .product h3 {
+      margin-bottom: 10px;
+      font-size: 17px;
+    }
+
+    .price {
+      font-size: 19px;
+      color: #087d55;
+      font-weight: bold;
+      margin: 12px 0;
+    }
+
+    .add {
+      width: 100%;
+      background: #101827;
+      color: white;
+      border: 0;
+      padding: 12px;
+      border-radius: 7px;
+      cursor: pointer;
+    }
+
+    .add:hover { background: #F97316; }
+
+    .search {
+      width: 100%;
+      max-width: 420px;
+      padding: 13px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      margin-bottom: 25px;
+      font-size: 15px;
+    }
+
+    .cart-panel {
+      background: white;
+      border: 1px solid #ddd;
+      padding: 20px;
+      border-radius: 12px;
+      margin-top: 30px;
+      display: none;
+    }
+
+    .cart-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 12px 0;
+      border-bottom: 1px solid #eee;
+      gap: 10px;
+    }
+
+    .cart-row button {
+      border: 0;
+      background: #fee;
+      color: #b22;
+      padding: 5px 9px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .checkout {
+      background: #087d55;
+      color: white;
+      padding: 13px 20px;
+      border: 0;
+      border-radius: 7px;
+      margin-top: 15px;
+      cursor: pointer;
+    }
+
+    footer {
+      background: #101827;
+      color: #c4cee0;
+      text-align: center;
+      padding: 30px;
+      margin-top: 40px;
+    }
+
+    footer strong { color: #F97316; }
+
+    .connection-status {
+      text-align: center;
+      padding: 10px;
+      font-size: 13px;
+      background: #fff7ed;
+      color: #9a3412;
+    }
+  </style>
 </head>
+
 <body>
 
 <header>
   <div class="logo">NEPZO<span>.</span></div>
+
   <nav>
     <a href="#">Home</a>
     <a href="#products">Products</a>
     <a href="#categories">Categories</a>
     <a href="#footer">Contact</a>
   </nav>
+
   <button class="cart" onclick="toggleCart()">
     🛒 Cart (<span id="count">0</span>)
   </button>
@@ -80,7 +278,13 @@ footer strong{color:#39d9a0}
   </div>
 
   <h2 class="section-title" id="products">Featured Products</h2>
-  <input class="search" id="search" placeholder="Search products..." oninput="renderProducts()">
+
+  <input
+    class="search"
+    id="search"
+    placeholder="Search products..."
+    oninput="renderProducts()"
+  >
 
   <div class="products" id="productList"></div>
 
@@ -95,113 +299,143 @@ footer strong{color:#39d9a0}
 <footer id="footer">
   <strong>NEPZO.</strong>
   <p style="margin-top:12px">Your online shopping destination in Nepal.</p>
-  <p style="margin-top:10px">© 2026 Nepzo. All rights reserved.</p>
+  <p style="margin-top:10px">© 2026 NEPZO. All rights reserved.</p>
 </footer>
 
 <script>
-const products = [
-  {id:1,name:"Wireless Headphones",price:2499,category:"Electronics",emoji:"🎧"},
-  {id:2,name:"Smart Watch",price:3499,category:"Electronics",emoji:"⌚"},
-  {id:3,name:"Casual T-Shirt",price:899,category:"Fashion",emoji:"👕"},
-  {id:4,name:"Travel Backpack",price:1899,category:"Lifestyle",emoji:"🎒"},
-  {id:5,name:"Wireless Earbuds",price:1599,category:"Electronics",emoji:"🎵"},
-  {id:6,name:"Running Shoes",price:2999,category:"Fashion",emoji:"👟"},
-  {id:7,name:"Water Bottle",price:499,category:"Lifestyle",emoji:"🧴"},
-  {id:8,name:"Sunglasses",price:999,category:"Fashion",emoji:"🕶️"}
-];
+  const products = [
+    {id:1,name:"Wireless Headphones",price:2499,category:"Electronics",emoji:"🎧"},
+    {id:2,name:"Smart Watch",price:3499,category:"Electronics",emoji:"⌚"},
+    {id:3,name:"Casual T-Shirt",price:899,category:"Fashion",emoji:"👕"},
+    {id:4,name:"Travel Backpack",price:1899,category:"Lifestyle",emoji:"🎒"},
+    {id:5,name:"Wireless Earbuds",price:1599,category:"Electronics",emoji:"🎵"},
+    {id:6,name:"Running Shoes",price:2999,category:"Fashion",emoji:"👟"},
+    {id:7,name:"Water Bottle",price:499,category:"Lifestyle",emoji:"🧴"},
+    {id:8,name:"Sunglasses",price:999,category:"Fashion",emoji:"🕶️"}
+  ];
 
-let cart = [];
-let currentCategory = "All";
+  let cart = [];
+  let currentCategory = "All";
 
-function formatPrice(price){
-  return "Rs. " + price.toLocaleString("en-IN");
-}
+  function formatPrice(price) {
+    return "Rs. " + price.toLocaleString("en-IN");
+  }
 
-function renderProducts(){
-  const search = document.getElementById("search").value.toLowerCase();
-  const filtered = products.filter(p =>
-    (currentCategory === "All" || p.category === currentCategory) &&
-    p.name.toLowerCase().includes(search)
-  );
+  function renderProducts() {
+    const search = document.getElementById("search").value.toLowerCase();
 
-  document.getElementById("productList").innerHTML =
-    filtered.map(p => `
-      <article class="product">
-        <div style="height:190px;display:grid;place-items:center;background:#eaf0f7;font-size:75px">${p.emoji}</div>
-        <div class="product-info">
-          <h3>${p.name}</h3>
-          <small>${p.category}</small>
-          <div class="price">${formatPrice(p.price)}</div>
-          <button class="add" onclick="addToCart(${p.id})">Add to Cart +</button>
+    const filtered = products.filter(p =>
+      (currentCategory === "All" || p.category === currentCategory) &&
+      p.name.toLowerCase().includes(search)
+    );
+
+    document.getElementById("productList").innerHTML =
+      filtered.map(p => `
+        <article class="product">
+          <div style="height:190px;display:grid;place-items:center;background:#eaf0f7;font-size:75px">
+            ${p.emoji}
+          </div>
+          <div class="product-info">
+            <h3>${p.name}</h3>
+            <small>${p.category}</small>
+            <div class="price">${formatPrice(p.price)}</div>
+            <button class="add" onclick="addToCart(${p.id})">Add to Cart +</button>
+          </div>
+        </article>
+      `).join("") || "<p>No products found.</p>";
+  }
+
+  function filterProducts(category, button) {
+    currentCategory = category;
+    document.querySelectorAll(".category").forEach(b => b.classList.remove("active"));
+    button.classList.add("active");
+    renderProducts();
+  }
+
+  function addToCart(id) {
+    const existing = cart.find(item => item.id === id);
+
+    if (existing) {
+      existing.quantity++;
+    } else {
+      cart.push({...products.find(p => p.id === id), quantity: 1});
+    }
+
+    updateCart();
+  }
+
+  function updateCart() {
+    document.getElementById("count").textContent =
+      cart.reduce((sum, item) => sum + item.quantity, 0);
+
+    document.getElementById("cartItems").innerHTML =
+      cart.map(item => `
+        <div class="cart-row">
+          <span>${item.name} × ${item.quantity}</span>
+          <span>
+            ${formatPrice(item.price * item.quantity)}
+            <button onclick="removeItem(${item.id})">Remove</button>
+          </span>
         </div>
-      </article>
-    `).join("") || "<p>No products found.</p>";
-}
+      `).join("") || "<p>Your cart is empty.</p>";
 
-function filterProducts(category,button){
-  currentCategory = category;
-  document.querySelectorAll(".category").forEach(b=>b.classList.remove("active"));
-  button.classList.add("active");
+    const total = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
+    document.getElementById("total").textContent = "Total: " + formatPrice(total);
+  }
+
+  function removeItem(id) {
+    cart = cart.filter(item => item.id !== id);
+    updateCart();
+  }
+
+  function toggleCart() {
+    const panel = document.getElementById("cartPanel");
+    panel.style.display = panel.style.display === "block" ? "none" : "block";
+    updateCart();
+  }
+
+  function checkout() {
+    alert("Online checkout is not connected yet. No order or payment has been created.");
+  }
+
   renderProducts();
-}
-
-function addToCart(id){
-  const existing = cart.find(item=>item.id===id);
-  if(existing) existing.quantity++;
-  else cart.push({...products.find(p=>p.id===id),quantity:1});
   updateCart();
-}
-
-function updateCart(){
-  document.getElementById("count").textContent =
-    cart.reduce((sum,item)=>sum+item.quantity,0);
-
-  document.getElementById("cartItems").innerHTML =
-    cart.map(item=>`
-      <div class="cart-row">
-        <span>${item.name} × ${item.quantity}</span>
-        <span>${formatPrice(item.price*item.quantity)}
-        <button onclick="removeItem(${item.id})">Remove</button></span>
-      </div>
-    `).join("") || "<p>Your cart is empty.</p>";
-
-  const total=cart.reduce((sum,item)=>sum+item.price*item.quantity,0);
-  document.getElementById("total").textContent="Total: "+formatPrice(total);
-}
-
-function removeItem(id){
-  cart=cart.filter(item=>item.id!==id);
-  updateCart();
-}
-
-function toggleCart(){
-  const panel=document.getElementById("cartPanel");
-  panel.style.display=panel.style.display==="block"?"none":"block";
-  updateCart();
-}
-
-function checkout(){
-  alert("Nepzo checkout will be connected to secure ordering and payment in the next development step.");
-}
-
-renderProducts();
-updateCart();
 </script>
-</body>
-</html>
 
 <!-- NEPZO Supabase connection -->
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script>
-  const NEPZO_SUPABASE_URL = "PASTE_YOUR_PROJECT_URL_HERE";
-  const NEPZO_SUPABASE_PUBLISHABLE_KEY = sb_publishable_vMDpnglveAxIvlRSTuePjg_mFj87Eg0
+<div id="connectionStatus" class="connection-status">
+  Connecting to NEPZO services...
+</div>
 
-  const nepzoSupabase = window.supabase.createClient(
-    NEPZO_SUPABASE_URL,
-    NEPZO_SUPABASE_PUBLISHABLE_KEY
-  );
+<script type="module">
+  import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
-  console.log("NEPZO Supabase client initialized.");
+  const NEPZO_SUPABASE_URL =
+    "https://cxstasphtdbxsuccmtzi.supabase.co";
+
+  const NEPZO_SUPABASE_PUBLISHABLE_KEY =
+    "sb_publishable_vMDpnglveAxIvlRSTuePjg_mFj87Eg0";
+
+  try {
+    const client = createClient(
+      NEPZO_SUPABASE_URL,
+      NEPZO_SUPABASE_PUBLISHABLE_KEY
+    );
+
+    // Make the client available for testing and future NEPZO features.
+    window.nepzoSupabase = client;
+
+    document.getElementById("connectionStatus").textContent =
+      "NEPZO services initialized.";
+
+    console.log("NEPZO Supabase client initialized.");
+  } catch (error) {
+    document.getElementById("connectionStatus").textContent =
+      "NEPZO services could not initialize. Please try again later.";
+
+    console.error("NEPZO Supabase initialization failed:", error);
+  }
 </script>
-https://cxstasphtdbxsuccmtzi.supabase.co/rest/v1/
-sb_publishable_vMDpnglveAxIvlRSTuePjg_mFj87Eg0
+
+</body>
+</html>
